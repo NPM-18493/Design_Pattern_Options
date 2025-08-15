@@ -1,5 +1,6 @@
 ﻿// See https://aka.ms/new-console-template for more information
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 
@@ -15,12 +16,16 @@ IHostEnvironment env = builder.Environment;
 //     <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 //   </None>
 // </ItemGroup>
+
 builder.Configuration.AddJsonFile("appsettings.json", optional: true, reloadOnChange: true).
 AddJsonFile($"appsettings.{env.EnvironmentName}.json", optional: false, reloadOnChange: true);
 
-CustomConfigOptions customConfigOptions = new();
+// CustomConfigOptions customConfigOptions = new();
 
-builder.Configuration.GetSection("CustomConfiguration").Bind(customConfigOptions);
+// builder.Configuration.GetSection("CustomConfiguration").Bind(customConfigOptions);
+
+builder.Services.AddOptions<CustomConfigOptions>().Bind(builder.Configuration.GetSection(CustomConfigOptions.SectionName));
+var customConfigOptions = builder.Services.BuildServiceProvider().GetRequiredService<IOptions<CustomConfigOptions>>().Value;
 
 System.Console.WriteLine("Options Pattern Example");
 System.Console.WriteLine("---------------------------------");
