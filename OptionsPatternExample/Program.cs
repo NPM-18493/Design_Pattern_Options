@@ -20,12 +20,10 @@ IHostEnvironment env = builder.Environment;
 builder.Configuration.AddJsonFile("appsettings.json", optional: true, reloadOnChange: true).
 AddJsonFile($"appsettings.{env.EnvironmentName}.json", optional: false, reloadOnChange: true);
 
-// CustomConfigOptions customConfigOptions = new();
+CustomConfigOptions customConfigOptions = new();
 
-// builder.Configuration.GetSection("CustomConfiguration").Bind(customConfigOptions);
+builder.Configuration.GetSection(CustomConfigOptions.SectionName).Bind(customConfigOptions);
 
-builder.Services.AddOptions<CustomConfigOptions>().Bind(builder.Configuration.GetSection(CustomConfigOptions.SectionName));
-var customConfigOptions = builder.Services.BuildServiceProvider().GetRequiredService<IOptions<CustomConfigOptions>>().Value;
 
 System.Console.WriteLine("Options Pattern Example");
 System.Console.WriteLine("---------------------------------");
