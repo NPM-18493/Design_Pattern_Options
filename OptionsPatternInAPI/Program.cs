@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddOptions<CustomEnvConfigOptions>().Bind(builder.Configuration.GetSection("CustomEnvConfigOptions"));
+builder.Services.AddOptions<CustomEnvConfigOptions>().Bind(builder.Configuration.GetSection(CustomEnvConfigOptions.SectionName));
 
 builder.Services.AddSingleton<OptionsMonitorService>();
 
