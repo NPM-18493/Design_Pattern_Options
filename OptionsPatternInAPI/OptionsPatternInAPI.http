@@ -1,0 +1,6 @@
+@OptionsPatternInAPI_HostAddress = http://localhost:5022
+
+GET {{OptionsPatternInAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

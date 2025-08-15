@@ -3,3 +3,5 @@ OptionsPatternExample/obj/*
 OptionsPatternExample/bin/*
 .DS_Store
 .vs/*
+OptionsPatternInAPI/bin/*
+OptionsPatternInAPI/obj/*
