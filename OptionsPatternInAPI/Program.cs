@@ -26,6 +26,9 @@ var summaries = new[]
     "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
 };
 
+//Using IOptionsMonitor to react to changes in configuration
+// This allows the application to respond to changes in the configuration without needing to restart
+// the application, which is useful in scenarios where configuration might change at runtime.
 var optionsMonitor = app.Services.GetRequiredService<IOptionsMonitor<CustomEnvConfigOptions>>();
 
 optionsMonitor.OnChange(options =>
@@ -33,10 +36,11 @@ optionsMonitor.OnChange(options =>
     Console.WriteLine($"Options changed! {options.PageSize}");
 });
 
-app.MapGet("/weatherforecast", () =>
+//Using IOptions to fetch pageSize from appsettings file
+app.MapGet("/weatherforecast", (IOptions<CustomEnvConfigOptions> customEnvConfigOptions) =>
 {
     //var optionsMonitorService = app.Services.GetRequiredService<OptionsMonitorService>();
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
+    var forecast =  Enumerable.Range(1, customEnvConfigOptions.Value.PageSize).Select(index =>
         new WeatherForecast
         (
             DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
